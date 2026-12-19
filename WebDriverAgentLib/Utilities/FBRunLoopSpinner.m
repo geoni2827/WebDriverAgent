@@ -12,7 +12,7 @@
 
 #import "FBErrorBuilder.h"
 
-static const NSTimeInterval FBWaitInterval = 0.1;
+static const NSTimeInterval FBWaitInterval = 0.005;
 
 @interface FBRunLoopSpinner ()
 @property (nonatomic, copy) NSString *timeoutErrorMessage;
