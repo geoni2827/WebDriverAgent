@@ -1,0 +1,24 @@
+workflows:
+  wda-fast:
+    name: WDA fastActions unsigned IPA
+    instance_type: mac_mini_m1
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build for testing (unsigned)
+        script: |
+          xcodebuild clean build-for-testing \
+            -project WebDriverAgent.xcodeproj \
+            -derivedDataPath build \
+            -scheme WebDriverAgentRunner \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO ARCHS=arm64
+      - name: Package IPA
+        script: |
+          APP=build/Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app
+          rm -rf "$APP/Frameworks"
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -r WebDriverAgent-fast.ipa Payload
+    artifacts:
+      - WebDriverAgent-fast.ipa
